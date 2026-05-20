@@ -1,0 +1,67 @@
+# Méthode V.R.A.I
+
+**Le skill open-source pour faire écrire l'IA comme un humain, en français.**
+
+ChatGPT, Claude, Gemini, Mistral, DeepSeek ont une centaine de tics qui trahissent l'IA dans un texte. Le tiret cadratin partout, le mot « crucial » tous les deux paragraphes, les listes de trois forcées, les phrases qui font toutes la même longueur. Ce dépôt contient un fichier de référence qui apprend à un LLM à éviter ces tics et à produire un texte qui sonne humain.
+
+Licence MIT. Usage libre, crédit AlexDeclic apprécié si republication.
+
+## Pourquoi en français
+
+Les outils d'humanisation de texte IA existants sont anglophones. Ils détectent des marqueurs anglais (`delve`, `robust`, `tapestry`), des structures anglaises, une typographie anglaise.
+
+Le français a ses propres marqueurs : les calques (« robuste » de *robust*, « fluide » de *seamless*), les chevilles soutenues (« force est de constater », « il est important de noter »), le tiret cadratin qui est courant en anglais mais quasi absent du français standard, les guillemets droits au lieu des « ». Ce skill traite ces marqueurs-là.
+
+## Ce que c'est
+
+`methode-vrai-skill.md` est un fichier de contexte que tu charges une fois dans ton LLM. Il applique ensuite la méthode à toutes tes productions de texte.
+
+La méthode tient en quatre piliers, V.R.A.I :
+
+- **V comme Vocabulaire** : une centaine de mots et expressions surutilisés par l'IA, classés en anglicismes calqués, mots français surfréquents, chevilles et clichés. Avec leurs alternatives.
+- **R comme Rythme** : la variance de longueur des phrases (la *burstiness*), le marqueur IA le plus mesurable. Les patterns de rythme à casser.
+- **A comme Architecture** : 31 structures grammaticales que l'IA répète, classées en 6 catégories (contenu, langue, style, communication, remplissage, patterns émergents).
+- **I comme Inspection** : 4 passes d'auto-review (Detect, Strip, Inject, Verify) avec un scoring sur 100. Cible : score sous 30.
+
+## Utilisation
+
+Trois façons de l'activer selon ton outil.
+
+**ChatGPT (Plus / Team).** Crée un GPT custom. Colle le prompt d'activation (en bas du fichier skill) dans « Instructions ». Charge `methode-vrai-skill.md` dans « Knowledge ».
+
+**Claude (Pro / Team).** Crée un Project. Joins `methode-vrai-skill.md` au Project knowledge. Colle le prompt d'activation dans les « Custom instructions ».
+
+**Autre LLM (Gemini, Mistral, DeepSeek).** Attache le fichier en pièce jointe. Colle le prompt d'activation en tête de conversation.
+
+Le fichier `methode-vrai-skill.md` contient le détail complet, les listes exhaustives et le prompt d'activation prêt à copier.
+
+## Sur quoi c'est construit
+
+La méthode V.R.A.I est une synthèse Declic Media. Elle recoupe quatre projets open-source d'humanisation de texte IA, la page Wikipedia « Signs of AI writing », l'étude Max Planck Institute 2024 sur la contamination lexicale post-ChatGPT, et trois ans d'observation des LLM en rédaction française.
+
+Les quatre projets recoupés, tous MIT :
+
+- [brandonwise/humanizer](https://github.com/brandonwise/humanizer) : 29 patterns regex, 500+ termes, métriques statistiques (burstiness, type-token ratio).
+- [blader/humanizer](https://github.com/blader/humanizer) : 29 patterns Wikipedia classés en 5 catégories, skill Claude Code.
+- [Aboudjem/humanizer-skill](https://github.com/Aboudjem/humanizer-skill) : extension à 43 patterns, pipeline 4 passes Detect/Strip/Inject/Verify.
+- [lynote-ai/humanize-text](https://github.com/lynote-ai/humanize-text) : detection-guided feedback loop (Binoculars + classifieur RoBERTa).
+
+Quand quatre projets indépendants identifient les mêmes marqueurs, ce n'est plus une opinion, c'est une signature statistique. Le fichier skill cite chaque pattern inline avec sa source.
+
+## Declic Media
+
+Declic Media est un média francophone sur l'intelligence artificielle. Pas de hype, pas de buzz, ce qui marche vraiment.
+
+- Site : https://declic.media
+- Chaîne YouTube : https://youtube.com/@alexdeclic
+- Newsletter IA : https://declic.media/newsletter/
+- Le PDF complet « La méthode V.R.A.I » : https://vrai.declic.media
+- Contact : contact@declic.media
+
+Ce skill est expliqué en détail dans une vidéo de la chaîne : *Comment je fais écrire ChatGPT comme un humain*.
+
+## Licence
+
+MIT. Voir [LICENSE](LICENSE).
+
+Tu peux utiliser, modifier et redistribuer ce skill librement. Si tu le republies ou l'adaptes, un crédit AlexDeclic est apprécié.
